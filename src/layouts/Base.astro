@@ -25,7 +25,7 @@ const business = {
   telephone: site.phoneHref.replace("tel:", ""),
   email: site.email,
   address: { "@type": "PostalAddress", addressLocality: "Lone Tree", addressRegion: "CO", addressCountry: "US" },
-  areaServed: "Denver metropolitan area",
+  areaServed: site.towns.map((name) => ({ "@type": "City", name })),
 };
 ---
 

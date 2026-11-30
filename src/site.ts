@@ -4,6 +4,7 @@ export const site = {
   phoneHref: "tel:+17205938636",
   smsHref: "sms:+17205938636",
   email: "rachael@tranquil-goodbyes.com",
+  towns: ["Lone Tree", "Highlands Ranch", "Littleton", "Centennial", "Parker", "Castle Rock", "Greenwood Village", "Englewood", "Aurora", "Denver"],
   nav: [
     { href: "/how-it-works", label: "How it works" },
     { href: "/about", label: "About" },

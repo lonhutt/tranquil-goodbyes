@@ -1,9 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { url } from "../site";
-
-// Placeholder list; Rachael to confirm the real service area.
-const towns = ["Lone Tree", "Highlands Ranch", "Littleton", "Centennial", "Parker", "Castle Rock", "Greenwood Village", "Englewood", "Aurora", "Denver"];
+import { site, url } from "../site";
 ---
 
 <Base title="Service Area: Lone Tree & Denver Metro" description="Tranquil Goodbyes visits homes in Lone Tree and across the Denver metro area.">
@@ -13,7 +10,7 @@ const towns = ["Lone Tree", "Highlands Ranch", "Littleton", "Centennial", "Parke
     <p>Based in Lone Tree, serving families across the Denver metro area.</p>
   </div>
   <section>
-    <ul class="towns">{towns.map((t) => <li>{t}</li>)}</ul>
+    <ul class="towns">{site.towns.map((t) => <li>{t}</li>)}</ul>
     <p class="muted" style="margin-top:24px">Don't see your town? Get in touch and we'll let you know whether we can visit.</p>
   </section>
   <section class="cta">
