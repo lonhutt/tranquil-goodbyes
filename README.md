@@ -55,4 +55,6 @@ HSTS is off for now. Turn it on (same Edge Certificates page) once the site has 
 
 ## Search engines
 
-The site is open to search engines. The `robots.txt` served at the domain comes from Cloudflare, not this repo; it only carries content-signal comments and doesn't block any crawlers.
+The site is open to search engines. `public/robots.txt` allows all crawlers and points at `/sitemap.xml`, which `src/pages/sitemap.xml.ts` builds from the pages in `src/pages/`. Cloudflare's managed robots.txt prepends its content-signal comments to it.
+
+`Base.astro` sets the canonical URL, Open Graph tags, and the `VeterinaryCare` structured data for every page. Pages build as `about.html` etc. so Cloudflare serves `/about` with no trailing-slash redirect.

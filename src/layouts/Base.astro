@@ -1,15 +1,32 @@
 ---
 import { site, url } from "../site";
 import "../styles/global.css";
+import serifFont from "../fonts/dm-serif-display.woff2?url";
+import sansFont from "../fonts/dm-sans.woff2?url";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = "Compassionate in-home pet euthanasia for dogs and cats in Lone Tree and the Denver metro area." } = Astro.props;
+const { title, noindex = false, description = "Compassionate in-home pet euthanasia for dogs and cats in Lone Tree and the Denver metro area." } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
-const path = Astro.url.pathname.replace(/\/$/, "");
+const path = Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, "");
+const canonical = new URL(path || "/", Astro.site).href;
+const ogImage = new URL(url("/dr-kubik.jpeg"), Astro.site).href;
+const business = {
+  "@context": "https://schema.org",
+  "@type": "VeterinaryCare",
+  name: site.name,
+  description: "In-home pet euthanasia for dogs and cats.",
+  url: new URL(url("/"), Astro.site).href,
+  image: ogImage,
+  telephone: site.phoneHref.replace("tel:", ""),
+  email: site.email,
+  address: { "@type": "PostalAddress", addressLocality: "Lone Tree", addressRegion: "CO", addressCountry: "US" },
+  areaServed: "Denver metropolitan area",
+};
 ---
 
 <!doctype html>
@@ -20,12 +37,18 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <title>{pageTitle}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap"
-      rel="stylesheet"
-    />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Dr. Rachael Kubik smiling and holding a small Pomeranian" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

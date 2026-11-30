@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, url } from "../site";
+---
+
+<Base noindex title="Page not found" description="This page doesn't exist on Tranquil Goodbyes.">
+    <header class="hero">
+        <div class="eyebrow">Page not found</div>
+        <h1>This page has wandered off.</h1>
+        <p>
+            The link may be old or mistyped. Everything else is still right
+            where it was, and we're a text away if you need us.
+        </p>
+        <div class="btns">
+            <a class="btn" href={url("/")}>Back to home</a>
+            <a class="btn ghost" href={site.smsHref}>Text {site.phone}</a>
+        </div>
+    </header>
+</Base>

@@ -1,3 +1,7 @@
+/* Latin subset only. DM Sans is a variable font; one file covers 400–600. */
+@font-face { font-family: "DM Sans"; font-weight: 400 600; font-display: swap; src: url("../fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap; src: url("../fonts/dm-serif-display.woff2") format("woff2"); }
+
 :root {
   --bg: #f4f9f9;
   --ink: #183033;
