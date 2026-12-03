@@ -57,6 +57,11 @@ section { margin-bottom: 96px; }
 .portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 28px; display: block; }
 /* Capped at the photo's native 480px width so it doesn't upscale and go soft. */
 .photo { max-width: 480px; margin-inline: auto; }
+.cert-open { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.cert-open img, .cert-modal img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cert-modal { margin: auto; padding: 0; border: 0; background: none; overflow: visible; width: min(94vw, 1200px, calc(88vh * 1600 / 1131)); }
+.cert-modal::backdrop { background: #183033cc; }
+.cert-close { position: absolute; top: -14px; right: -8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px #0003; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding: 0; list-style: none; }
 .chips li { background: var(--mist); padding: 8px 18px; border-radius: 999px; font-size: 15px; color: var(--deep); }
 .prose p + p { margin-top: 16px; }

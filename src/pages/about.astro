@@ -30,9 +30,13 @@ const values = [
       <h2 style="color:var(--ink)">Certified Peaceful Euthanasia Veterinarian</h2>
       <p>Dr. Kubik earned her Certified Peaceful Euthanasia Veterinarian (CPEV) designation from the Companion Animal Euthanasia Training Academy (CAETA) in January 2026, completing 10 hours of advanced training in companion animal euthanasia protocols and techniques.</p>
     </div>
-    <a href={url("/peaceful-euthanasia-certificate.webp")}>
-      <img src={url("/peaceful-euthanasia-certificate.webp")} alt="Dr. Rachael Kubik's Veterinarian Peaceful Euthanasia Certification from CAETA, issued January 20, 2026 (view full size)" width="1600" height="1131" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px" />
-    </a>
+    <button class="cert-open" type="button" popovertarget="certificate" aria-label="View certificate larger">
+      <img src={url("/peaceful-euthanasia-certificate.webp")} alt="" width="1600" height="1131" loading="lazy" />
+    </button>
+    <div id="certificate" class="cert-modal" popover role="dialog" aria-label="Certificate">
+      <img src={url("/peaceful-euthanasia-certificate.webp")} alt="Dr. Rachael Kubik's Veterinarian Peaceful Euthanasia Certification from CAETA, issued January 20, 2026" width="1600" height="1131" loading="lazy" />
+      <button class="cert-close" type="button" popovertarget="certificate" popovertargetaction="hide" aria-label="Close" autofocus>×</button>
+    </div>
   </section>
 
   <section class="prose" style="max-width:760px">
