@@ -10,6 +10,7 @@ export const site = {
     { href: "/about", label: "About" },
     { href: "/service-area", label: "Service area" },
     { href: "/faq", label: "FAQ" },
+    { href: "/blog", label: "Blog" },
   ],
 };
 

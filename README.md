@@ -15,7 +15,7 @@ npm run preview   # serve the built dist/
 
 ## Layout
 
-- `src/pages/` has one `.astro` file per page (home, how it works, about, service area, FAQ, contact)
+- `src/pages/` has one `.astro` file per page (home, how it works, about, service area, FAQ, blog, contact)
 - `src/layouts/Base.astro` is the shared shell (head, nav, footer)
 - `src/site.ts` holds the business name, phone, email, service-area towns, and nav links; change contact info here, not in the pages
 - `src/styles/global.css` has all the styling
